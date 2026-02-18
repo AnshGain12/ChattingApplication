@@ -12,7 +12,22 @@ class AuthScreen extends StatefulWidget {
 }
 
 class _AutheScreenState extends State<AuthScreen> {
+
+  final _formKey = GlobalKey<FormState>(); // with this we will save the value given by user in form, this will be assigned as key to the form widget
   var _isLogIn = true;
+
+  var _enteredEmail = '';
+  var _enterdPassword = '';
+
+  void _submit(){
+    // now we will need something to validate the form
+    final isValid = _formKey.currentState!.validate(); // here ! says it will not b empty
+    if(isValid){
+      _formKey.currentState!.save(); // it triggers a special function that can be assigned to all text form fields, assigned to 'onSaved' parameter
+      print(_enteredEmail);
+      print(_enterdPassword);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -41,6 +56,7 @@ class _AutheScreenState extends State<AuthScreen> {
                   child: Padding(
                     padding: EdgeInsets.all(16),
                     child: Form(
+                      key: _formKey,
                       child: Column(
                         mainAxisSize: MainAxisSize
                             .min, // now the items in it will take the min size that it will need
@@ -53,6 +69,16 @@ class _AutheScreenState extends State<AuthScreen> {
                             autocorrect: false,
                             textCapitalization: TextCapitalization
                                 .none, // it ensure that email will not get capitalized
+                                // validating the input
+                            validator: (value){
+                              if(value==null || value.trim().isEmpty || !value.contains('@')){
+                                return 'please enter a valid email address';
+                              }
+                              return null;
+                            },
+                            onSaved: (newValue) {
+                              _enteredEmail = newValue!;
+                            },
                           ), // it will allow users to enter their email address
 
                           TextFormField(
@@ -62,10 +88,19 @@ class _AutheScreenState extends State<AuthScreen> {
                             keyboardType: TextInputType.text,
                             obscureText:
                                 true, // it will hide the character as entered
+                                validator: (value) {
+                                  if(value==null || value.trim().length < 6){
+                                    return 'Password must be atleast 6 characters long';
+                                  }
+                                  return null;
+                                },
+                                onSaved: (newValue) {
+                                  _enterdPassword = newValue!;
+                                },
                           ),
                           const SizedBox(height: 12),
                           ElevatedButton(
-                            onPressed: () {},
+                            onPressed: _submit,
                             style: ElevatedButton.styleFrom(
                               backgroundColor: Theme.of(
                                 context,
