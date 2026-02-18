@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:chatting_app/screens/auth.dart';
 
 void main() {
   runApp(const App());
@@ -15,7 +16,8 @@ class App extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(
             seedColor: const Color.fromARGB(255, 63, 17, 177)),
       ),
-      home: //
+      debugShowCheckedModeBanner: false,
+      home:const AuthScreen() 
     );
   }
 }
