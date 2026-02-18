@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+
+final _firebase = FirebaseAuth.instance; // this will give access to an firebase object that will be created and managed behind the scenes by firebase
 
 // here we will create a form and collect the user data
 
@@ -19,13 +22,29 @@ class _AutheScreenState extends State<AuthScreen> {
   var _enteredEmail = '';
   var _enterdPassword = '';
 
-  void _submit(){
+  void _submit() async{
     // now we will need something to validate the form
     final isValid = _formKey.currentState!.validate(); // here ! says it will not b empty
-    if(isValid){
-      _formKey.currentState!.save(); // it triggers a special function that can be assigned to all text form fields, assigned to 'onSaved' parameter
-      print(_enteredEmail);
-      print(_enterdPassword);
+    if(!isValid){
+      return ;
+    }
+    
+    _formKey.currentState!.save(); // it triggers a special function that can be assigned to all text form fields, assigned to 'onSaved' parameter
+    if(_isLogIn ){
+      // log user in 
+    }else{
+      // this method will return a future object which in then end will result to an user credential value, it will throw error if email already exist , etc
+      try{
+        final userCredentials = await _firebase.createUserWithEmailAndPassword(email: _enteredEmail, password: _enterdPassword); 
+        // this method from the firebase will send a http request to firebase
+        print(userCredentials);
+      } on FirebaseAuthException catch(error){
+        if(error.code== 'email-already-in-use' ){
+          //...
+        } 
+        ScaffoldMessenger.of(context).clearSnackBars();
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error.message?? 'Authentication Failed!')));
+      }
     }
   }
 
