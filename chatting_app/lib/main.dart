@@ -1,7 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:chatting_app/screens/auth.dart';
 
-void main() {
+// flutter pub add add firebase_core
+// flutter pub add add firebase_auth
+
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
+
+
+void main() async{
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  
   runApp(const App());
 }
 

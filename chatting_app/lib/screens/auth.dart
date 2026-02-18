@@ -76,7 +76,7 @@ class _AutheScreenState extends State<AuthScreen> {
                               }
                               return null;
                             },
-                            onSaved: (newValue) {
+                            onSaved: (newValue) { 
                               _enteredEmail = newValue!;
                             },
                           ), // it will allow users to enter their email address
