@@ -30,23 +30,26 @@ class _AutheScreenState extends State<AuthScreen> {
     }
     
     _formKey.currentState!.save(); // it triggers a special function that can be assigned to all text form fields, assigned to 'onSaved' parameter
-    if(_isLogIn ){
+    try{
+      if(_isLogIn ){
       // log user in 
-    }else{
+        final userCredentials = await _firebase.signInWithEmailAndPassword(email: _enteredEmail, password: _enterdPassword);
+        print(userCredentials);
+      }else{
       // this method will return a future object which in then end will result to an user credential value, it will throw error if email already exist , etc
-      try{
         final userCredentials = await _firebase.createUserWithEmailAndPassword(email: _enteredEmail, password: _enterdPassword); 
         // this method from the firebase will send a http request to firebase
         print(userCredentials);
-      } on FirebaseAuthException catch(error){
+      }
+
+    } on FirebaseAuthException catch(error){
         if(error.code== 'email-already-in-use' ){
           //...
         } 
         ScaffoldMessenger.of(context).clearSnackBars();
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error.message?? 'Authentication Failed!')));
-      }
+      } 
     }
-  }
 
   @override
   Widget build(BuildContext context) {
