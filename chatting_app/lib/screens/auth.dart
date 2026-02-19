@@ -34,12 +34,10 @@ class _AutheScreenState extends State<AuthScreen> {
       if(_isLogIn ){
       // log user in 
         final userCredentials = await _firebase.signInWithEmailAndPassword(email: _enteredEmail, password: _enterdPassword);
-        print(userCredentials);
       }else{
       // this method will return a future object which in then end will result to an user credential value, it will throw error if email already exist , etc
         final userCredentials = await _firebase.createUserWithEmailAndPassword(email: _enteredEmail, password: _enterdPassword); 
         // this method from the firebase will send a http request to firebase
-        print(userCredentials);
       }
 
     } on FirebaseAuthException catch(error){

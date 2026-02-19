@@ -1,3 +1,6 @@
+import 'package:chatting_app/screens/chat.dart';
+import 'package:chatting_app/screens/loading.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:chatting_app/screens/auth.dart';
 
@@ -13,7 +16,7 @@ void main() async{
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
-  
+
   runApp(const App());
 }
 
@@ -29,7 +32,16 @@ class App extends StatelessWidget {
             seedColor: const Color.fromARGB(255, 63, 17, 177)),
       ),
       debugShowCheckedModeBanner: false,
-      home:const AuthScreen() 
+      home:StreamBuilder(stream: FirebaseAuth.instance.authStateChanges(), builder: (ctx,snapshot){
+        if(snapshot.connectionState == ConnectionState.waiting){
+          return const LoadingScreen();
+        }
+        if(snapshot.hasData){
+          return  ChatScreen();// firebase will not return any data if we don't have a logged in user
+        }
+        return const AuthScreen();
+      }) // it is capable of producing multiple values
+      // builder will get data whenever stream will connect that is give a new value and snapshot will give access to it
     );
   }
 }
