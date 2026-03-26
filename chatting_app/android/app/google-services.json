@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "568100758415",
+    "project_id": "chattingapplication-eed68",
+    "storage_bucket": "chattingapplication-eed68.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:568100758415:android:e3fd4f55f2e50462b5e1fa",
+        "android_client_info": {
+          "package_name": "com.example.chatting_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBXC_YHzxWa5eziNWlvIpwbawuq33CL7zg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

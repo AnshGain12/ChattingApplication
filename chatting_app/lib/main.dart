@@ -1,47 +1,53 @@
-import 'package:chatting_app/screens/chat.dart';
-import 'package:chatting_app/screens/loading.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:chatting_app/screens/auth.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'screens/auth_screen.dart';
+import 'screens/chat_screen.dart';
+import 'providers/auth_provider.dart';
 
-// flutter pub add add firebase_core
-// flutter pub add add firebase_auth
-
-import 'package:firebase_core/firebase_core.dart';
-import 'firebase_options.dart';
-
-
-void main() async{
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
+  runApp(
+    const ProviderScope(
+      child: MyApp(),
+    ),
   );
-
-  runApp(const App());
 }
 
-class App extends StatelessWidget {
-  const App({super.key});
+class MyApp extends ConsumerWidget {
+  const MyApp({Key? key}) : super(key: key);
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final authState = ref.watch(authProvider);
+
     return MaterialApp(
-      title: 'FlutterChat',
-      theme: ThemeData().copyWith(
-        colorScheme: ColorScheme.fromSeed(
-            seedColor: const Color.fromARGB(255, 63, 17, 177)),
-      ),
       debugShowCheckedModeBanner: false,
-      home:StreamBuilder(stream: FirebaseAuth.instance.authStateChanges(), builder: (ctx,snapshot){
-        if(snapshot.connectionState == ConnectionState.waiting){
-          return const LoadingScreen();
-        }
-        if(snapshot.hasData){
-          return  ChatScreen();// firebase will not return any data if we don't have a logged in user
-        }
-        return const AuthScreen();
-      }) // it is capable of producing multiple values
-      // builder will get data whenever stream will connect that is give a new value and snapshot will give access to it
+      title: 'Appwrite Chat',
+      theme: ThemeData(
+        useMaterial3: true,
+        colorSchemeSeed: Colors.deepPurple,
+        brightness: Brightness.light,
+      ),
+      darkTheme: ThemeData(
+        useMaterial3: true,
+        colorSchemeSeed: Colors.deepPurple,
+        brightness: Brightness.dark,
+      ),
+      themeMode: ThemeMode.system,
+      home: authState.when(
+        data: (user) {
+          if (user != null) {
+            return const ChatScreen();
+          }
+           return const AuthScreen();
+        },
+        loading: () => const Scaffold(
+          body: Center(child: CircularProgressIndicator()),
+        ),
+        error: (e, _) => Scaffold(
+          body: Center(child: Text('Initialization Error: \$e')),
+        ),
+      ),
     );
   }
 }
